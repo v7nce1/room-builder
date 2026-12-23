@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Room builder</title>
+<meta name="claude:search" content="A 3D room and home designer that plays like a building game. Draw walls or trace a floor plan, add doors, closets, windows, furniture, kitchens and washrooms, stretch and recolour custom tables, then walk through in first person. Real IKEA and The Brick products with prices go into a shopping list. Bright scene with a catalog strip along the bottom. Also: floor planner, interior design tool, house builder, like Bloxburg build mode.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="load"><b>Room builder</b><span>Setting up your lot…</span></div>
+<main id="stage"><canvas id="gl"></canvas><canvas id="ov"></canvas><div id="tag"></div></main>
+
+<header id="top">
+  <button id="cash" class="card" title="Open the shopping list"><span>Shop total</span><b id="cashv">$0</b><small id="cashb"></small></button>
+  <div id="modes" class="card" role="group" aria-label="View"><button data-mode="plan">Floor plan</button><button data-mode="build">3D build</button><button data-mode="walk" class="go">Walk</button></div>
+  <div id="acts" class="card"></div>
+</header>
+<nav id="tools" class="card" aria-label="Tools"></nav>
+<aside id="insp" class="card" hidden></aside>
+<div id="hint" class="card" role="status"></div>
+
+<section id="cat" aria-label="Catalog">
+  <div id="cathead"><button id="cattog" aria-expanded="true" aria-label="Show or hide the catalog"></button><div id="tabs" role="tablist"></div></div>
+  <div id="catbar"><input id="q" type="search" placeholder="Search furniture" aria-label="Search furniture"><div id="stores" role="group" aria-label="Shop"></div><button id="addown" class="btn">Add any shop item</button></div>
+  <div id="tiles"></div>
+</section>
+
+<div id="walkui" hidden><i id="cross"></i><div id="use"></div>
+  <div id="walkbar" class="card"><span id="walkkeys"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> walk <kbd>Shift</kbd> run <kbd>E</kbd> use <kbd>V</kbd> camera</span><label>Height <select id="tall"></select></label><button id="exit" class="btn">Back to build</button></div>
+  <div id="stick"><i></i></div></div>
+<div id="toast" role="status"></div>
+<dialog id="dlg"></dialog><input id="file" type="file" accept="image/*" hidden>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="models.js"></script>
+<script src="catalog.js"></script>
+<script src="plan.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
